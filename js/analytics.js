@@ -60,7 +60,7 @@
 
     if (/subscribe|newsletter/i.test(text) || /\/signup(\?|$)/.test(url)) return send('subscribe_click', text, url);
     if (/\/deals(\/|\?|$)/.test(url)) return send('deals_click', text, url);
-    if (/\/business(\/|\?|$)/.test(url)) return send('get_featured_click', text, url);
+    if (/\/(business|advertise)(\/|\?|$)/.test(url)) return send('get_featured_click', text, url);
   }, true);
 
   document.addEventListener('submit', function (e) {
