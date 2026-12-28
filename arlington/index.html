@@ -213,8 +213,8 @@
                     <a href="/">Home</a>
                     <a href="#news">News</a>
                     <a href="https://dfwasocialbuzz.com/deals?cities=arlington">Deals</a>
-                    <a href="https://dfwasocialbuzz.com/business">Business</a>
-                    <a href="#subscribe-section" onclick="navToSubscribe(event)" style="color:#aaa;text-decoration:none;font-size:0.9rem;">Subscribe</a>
+                    <a href="https://arlington-news.dfwasocialbuzz.com/advertise">Business</a>
+                    <a href="https://arlington-news.dfwasocialbuzz.com/signup" style="color:#aaa;text-decoration:none;font-size:0.9rem;">Subscribe</a>
                 </div>
             </div>
 
@@ -261,8 +261,8 @@
                 <div class="sponsor-logo-placeholder">YOUR LOGO</div>
                 <p class="sponsor-headline">Reach 2,500+ Arlington Readers Every Week</p>
                 <p class="sponsor-body">This spot is available. Local businesses that advertise here get seen before readers ever scroll.</p>
-                <a href="https://dfwasocialbuzz.com/business" class="sponsor-cta-btn">Get Featured →</a>
-                <p class="sponsor-fine">Starting at $300/month · Arlington Pulse</p>
+                <a href="https://arlington-news.dfwasocialbuzz.com/advertise" class="sponsor-cta-btn">Get Featured →</a>
+                <p class="sponsor-fine">Arlington Pulse</p>
             </aside>
         </div>
     </section>
@@ -270,21 +270,9 @@
     <!-- PHASE 1: Action Buttons Bar with Compact Subscribe -->
     <section class="action-bar">
         <div class="action-buttons">
-            <button class="action-btn subscribe" onclick="navToSubscribe(event)">📧 Subscribe</button>
+            <a href="https://arlington-news.dfwasocialbuzz.com/signup" class="action-btn subscribe">📧 Subscribe</a>
             <a href="https://dfwasocialbuzz.com/deals?cities=arlington" class="action-btn deals">💰 Local Deals</a>
-            <a href="https://dfwasocialbuzz.com/business" class="action-btn business">🏢 Get Featured</a>
-        </div>
-
-        <!-- Compact Subscribe Module -->
-        <div id="subscribe-module" class="subscribe-module">
-            <h3>Subscribe to Arlington Pulse</h3>
-            <p>Get local news, deals, and events delivered weekly.</p>
-            <form class="subscribe-form-compact" id="subscribe-form" onsubmit="handleSubscribe(event)">
-                <input type="email" name="email" placeholder="Your email address" required>
-                <button type="submit">Subscribe</button>
-            </form>
-            <div id="subscribe-message" class="subscribe-message"></div>
-            <span class="close-subscribe" onclick="toggleSubscribe()">← Close</span>
+            <a href="https://arlington-news.dfwasocialbuzz.com/advertise" class="action-btn business">🏢 Get Featured</a>
         </div>
     </section>
 
@@ -1137,9 +1125,9 @@
         <!-- Repeated action buttons at bottom -->
         <section class="action-bar" style="margin-top: 2rem; margin-bottom: 2rem;">
             <div class="action-buttons">
-                <button class="action-btn subscribe" onclick="navToSubscribe(event)">📧 Subscribe</button>
+                <a href="https://arlington-news.dfwasocialbuzz.com/signup" class="action-btn subscribe">📧 Subscribe</a>
                 <a href="https://dfwasocialbuzz.com/deals?cities=arlington" class="action-btn deals">💰 Local Deals</a>
-                <a href="https://dfwasocialbuzz.com/business" class="action-btn business">🏢 Get Featured</a>
+                <a href="https://arlington-news.dfwasocialbuzz.com/advertise" class="action-btn business">🏢 Get Featured</a>
             </div>
         </section>
 
@@ -1181,7 +1169,7 @@
                 <h4>Get In Touch</h4>
                 <ul>
                     <li><a href="https://dfwasocialbuzz.com/contact">Contact Us</a></li>
-                    <li><a href="#subscribe-section" onclick="navToSubscribe(event); return false;">Subscribe</a></li>
+                    <li><a href="https://arlington-news.dfwasocialbuzz.com/signup">Subscribe</a></li>
                 </ul>
                 <a href="https://dfwasocialbuzz.com/contact" class="contact-btn">Contact Us</a>
             </div>
@@ -1207,94 +1195,6 @@
                 });
             }
         }
-
-        // Compact Subscribe Module Functions
-        function toggleSubscribe() {
-            const module = document.getElementById('subscribe-module');
-            module.classList.toggle('active');
-            if (module.classList.contains('active')) {
-                setTimeout(() => module.querySelector('input[name="email"]').focus(), 100);
-            }
-        }
-
-        // Navigation Subscribe - jump to section and show module
-        function navToSubscribe(event) {
-            event.preventDefault();
-            const module = document.getElementById('subscribe-module');
-            const section = document.getElementById('subscribe-section');
-
-            // Show the module
-            module.classList.add('active');
-
-            // Jump to the section
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-            // Focus the email input after scroll
-            setTimeout(() => module.querySelector('input[name="email"]').focus(), 300);
-        }
-
-        async function handleSubscribe(event) {
-            event.preventDefault();
-            const form = event.target;
-            const btn = form.querySelector('button');
-            const message = document.getElementById('subscribe-message');
-            const email = form.email.value;
-
-            btn.disabled = true;
-            btn.textContent = 'Subscribing...';
-            message.textContent = '';
-            message.className = 'subscribe-message';
-
-            try {
-                const response = await fetch('/api/subscribe', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: email,
-                        city: 'Arlington',
-                        source: 'arlington_homepage'
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    message.textContent = '✓ Successfully subscribed!';
-                    message.className = 'subscribe-message success';
-                    form.reset();
-                    setTimeout(() => {
-                        toggleSubscribe();
-                        message.textContent = '';
-                    }, 2000);
-                } else {
-                    // Show retry-safe error
-                    const errorMsg = data.retryable
-                        ? 'Subscription failed. Please try again.'
-                        : (data.message || 'Subscription failed');
-                    throw new Error(errorMsg);
-                }
-            } catch (error) {
-                message.textContent = '✗ ' + error.message;
-                message.className = 'subscribe-message error';
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Subscribe';
-            }
-        }
-
-        // Check for subscribe query param on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('subscribe') === 'open') {
-                const module = document.getElementById('subscribe-module');
-                const section = document.getElementById('subscribe-section');
-                if (module && section) {
-                    module.classList.add('active');
-                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    setTimeout(() => module.querySelector('input[name="email"]')?.focus(), 300);
-                }
-            }
-        });
 
         // Legacy newsletter form handler - kept for compatibility
         const legacyForm = document.getElementById('newsletter-form');
