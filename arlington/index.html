@@ -61,20 +61,6 @@
         .action-bar { background: #0f1629; padding: 1rem 2rem; border-bottom: 1px solid #222; }
         .action-buttons { max-width: 900px; margin: 0 auto; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
-        /* Gas Price Section */
-        .gas-price-section { background: #0a0a14; padding: 1rem 2rem; border-bottom: 1px solid #222; }
-        .gas-price-container { max-width: 1200px; margin: 0 auto; }
-        .gas-price-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
-        .gas-price-icon { font-size: 1.2rem; }
-        .gas-price-label { color: #FF6B35; font-weight: 600; font-size: 0.95rem; }
-        .gas-price-intro { color: #888; font-size: 0.85rem; margin-bottom: 0.75rem; }
-        .gas-price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 0.5rem; }
-        .gas-price-item { background: #111122; border: 1px solid #222; border-radius: 8px; padding: 0.75rem; text-align: center; }
-        .gas-grade { display: block; color: #888; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem; }
-        .gas-price { display: block; color: #aaa; font-size: 1.1rem; font-weight: 600; }
-        .gas-price-note { color: #666; font-size: 0.75rem; margin-bottom: 0.5rem; }
-        .gas-price-cta { display: inline-block; color: #FF6B35; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-        .gas-price-cta:hover { text-decoration: underline; }
         .action-btn { padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; cursor: pointer; border: none; }
         .action-btn.subscribe { background: #FF6B35; color: white; }
         .action-btn.deals { background: transparent; color: #FF6B35; border: 2px solid #FF6B35; }
@@ -173,8 +159,6 @@
             .main-nav { flex-direction: column; gap: 0.5rem; }
             .action-buttons { flex-direction: column; align-items: center; }
             .action-btn { width: 100%; max-width: 300px; text-align: center; }
-            .gas-price-grid { grid-template-columns: repeat(2, 1fr); }
-            .gas-price-updated { margin-left: 0; width: 100%; }
             .footer-content { grid-template-columns: 1fr; }
             .archive-grid { grid-template-columns: 1fr; }
         }
@@ -247,13 +231,14 @@
         <div class="featured-grid">
             <article class="featured-hero-card">
                 <div class="featured-hero-image">
-                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=800&h=460&fit=crop" alt="Cozy coffee shop interior" loading="lazy">
+                    <img src="https://news-letter.s3.wasabisys.com/images/3b215323-c009-4add-8030-2d8f32f95540.jpg" alt="An H-E-B grocery store in Houston, Texas" loading="lazy">
                     <span class="featured-badge">This Week's Lead</span>
                 </div>
                 <div class="featured-hero-content">
-                    <h2>Arlington's Coffee Renaissance: 5 Local Cafés Brewing Community</h2>
-                    <p>Skip the chains and discover why Arlington's independent coffee scene is becoming the heart of our local culture. Featuring Nehemiah Coffee Co, Inclusion Coffee, Cowboy Conchas, and more.</p>
-                    <a href="/arlington/articles/arlington-coffee-renaissance-5-local-cafes-september-2026.html" class="featured-read-link">Read Full Story →</a>
+                    <h2>First H-E-B grocery store in Arlington, Texas takes a big step</h2>
+                    <p>City Council voted to sell the grocer about 14 acres on North Collins Street. Here is what is planned and what still has to happen. No opening date has been announced.</p>
+                    <p style="font-size:0.72rem; flex:0;">Photo: an H-E-B in Houston, not the planned Arlington store. <a href="https://commons.wikimedia.org/wiki/File:HEB_MacGregor_Market.jpg" target="_blank" rel="noopener" style="color:#94a3b8;">WhisperToMe</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" style="color:#94a3b8;">public domain (CC0)</a></p>
+                    <a href="/arlington/articles/first-h-e-b-grocery-store-arlington-texas.html" class="featured-read-link">Read Full Story →</a>
                 </div>
             </article>
             <aside class="sponsor-card">
@@ -273,37 +258,6 @@
             <a href="https://arlington-news.dfwasocialbuzz.com/signup" class="action-btn subscribe">📧 Subscribe</a>
             <a href="https://dfwasocialbuzz.com/deals?cities=arlington" class="action-btn deals">💰 Local Deals</a>
             <a href="https://arlington-news.dfwasocialbuzz.com/advertise" class="action-btn business">🏢 Get Featured</a>
-        </div>
-    </section>
-
-    <!-- Arlington Gas Watch -->
-    <section class="gas-price-section">
-        <div class="gas-price-container">
-            <div class="gas-price-header">
-                <span class="gas-price-icon">⛽</span>
-                <span class="gas-price-label">Arlington Gas Watch</span>
-            </div>
-            <p class="gas-price-intro">Local fuel snapshot for Arlington, TX</p>
-            <div class="gas-price-grid">
-                <div class="gas-price-item">
-                    <span class="gas-grade">Regular</span>
-                    <span class="gas-price">$3.90–$4.05</span>
-                </div>
-                <div class="gas-price-item">
-                    <span class="gas-grade">Midgrade</span>
-                    <span class="gas-price">$4.35–$4.50</span>
-                </div>
-                <div class="gas-price-item">
-                    <span class="gas-grade">Premium</span>
-                    <span class="gas-price">$4.70–$4.85</span>
-                </div>
-                <div class="gas-price-item">
-                    <span class="gas-grade">Diesel</span>
-                    <span class="gas-price">$5.65–$5.85</span>
-                </div>
-            </div>
-            <p class="gas-price-note">Snapshot as of October 3, 2026; based on sampled Arlington station listings. Prices vary by station. · For live station-by-station pricing, view current local listings.</p>
-            <a href="https://www.gasbuddy.com/home?search=Arlington%2C+TX" target="_blank" rel="noopener" class="gas-price-cta">Find Cheap Gas Near You →</a>
         </div>
     </section>
 
