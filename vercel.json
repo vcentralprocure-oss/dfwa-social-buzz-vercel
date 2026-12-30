@@ -67,6 +67,16 @@
   ],
   "redirects": [
     {
+      "source": "/dallas",
+      "destination": "https://dallas-news.dfwasocialbuzz.com/signup",
+      "permanent": false
+    },
+    {
+      "source": "/dallas/",
+      "destination": "https://dallas-news.dfwasocialbuzz.com/signup",
+      "permanent": false
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy-policy/",
       "permanent": true
