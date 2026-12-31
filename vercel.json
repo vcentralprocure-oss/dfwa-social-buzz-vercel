@@ -67,6 +67,26 @@
   ],
   "redirects": [
     {
+      "source": "/fort-worth",
+      "destination": "https://fortworth-news.dfwasocialbuzz.com/signup",
+      "permanent": false
+    },
+    {
+      "source": "/fort-worth/",
+      "destination": "https://fortworth-news.dfwasocialbuzz.com/signup",
+      "permanent": false
+    },
+    {
+      "source": "/fortworth",
+      "destination": "https://fortworth-news.dfwasocialbuzz.com/signup",
+      "permanent": false
+    },
+    {
+      "source": "/fortworth/",
+      "destination": "https://fortworth-news.dfwasocialbuzz.com/signup",
+      "permanent": false
+    },
+    {
       "source": "/dallas",
       "destination": "https://dallas-news.dfwasocialbuzz.com/signup",
       "permanent": false
